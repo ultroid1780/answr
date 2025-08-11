@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are you aligned?</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    h1 {
+        color: #333;
+        text-shadow: 1px 1px 5px rgba(255,255,255,0.5);
+        margin-bottom: 30px;
+    }
+    #yesBtn, #noBtn {
+        padding: 12px 24px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    #yesBtn {
+        background-color: #4CAF50;
+        color: white;
+        position: relative;
+        z-index: 2;
+    }
+    #yesBtn:hover {
+        background-color: #45a049;
+    }
+    #noBtn {
+        background-color: #f44336;
+        color: white;
+        position: absolute; /* so it can move anywhere later */
+    }
+    .thankyou {
+        font-size: 24px;
+        color: #333;
+        margin-top: 20px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<h1>Are you aligned with the priorities?</h1>
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+<div class="thankyou">Thank you 😊</div>
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const thankyou = document.querySelector('.thankyou');
+
+    // Set initial No button position to be just right of Yes button
+    function placeNoNextToYes() {
+        const yesRect = yesBtn.getBoundingClientRect();
+        const initialX = yesRect.right + 20; // 20px gap
+        const initialY = yesRect.top;
+        noBtn.style.left = `${initialX}px`;
+        noBtn.style.top = `${initialY}px`;
+    }
+
+    // Run this once page is loaded
+    window.onload = placeNoNextToYes;
+
+    // Move "No" button to random spot on hover
+    noBtn.addEventListener('mouseover', () => {
+        const padding = 20;
+        const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+        const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+        let randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+        let randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+    });
+
+    // Show thank you message when Yes is clicked
+    yesBtn.addEventListener('click', () => {
+        thankyou.style.display = 'block';
+    });
+
+    // Recalculate position if window is resized
+    window.addEventListener('resize', placeNoNextToYes);
+</script>
+
+</body>
+</html>
